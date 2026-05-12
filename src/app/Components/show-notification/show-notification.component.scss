@@ -1,0 +1,304 @@
+@use '@angular/material' as mat;
+
+.dense-1 {
+  @include mat.all-component-densities(-2);
+}
+
+.message-date {
+  font-size: 14px;
+  color: #777;
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.date-container {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+.info-icon {
+  margin-left: auto;
+  margin-right: 10px;
+
+}
+.cardMessage{
+  background-color: #f8f8f8;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.message-content {
+  display:flex;
+  align-items:center;
+}
+
+.message-content p {
+  margin-right: 10px;
+}
+.tab{
+  text-align: center;
+  color: black;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 32px;
+  word-wrap: break-word;
+}
+
+
+.title1{
+  text-align: right !important;
+  float: right;
+}
+.title2{
+  text-align: left !important;
+  float: left;
+}
+mat-mdc-card-header{
+  width: 100% !important;
+}
+.order-btn {
+  border: 1px solid #0164BC;
+  border-radius: 50%;
+  background-color: white;
+  width: 40px;
+  height: 40px;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+
+
+::ng-deep .mat-mdc-text-field-wrapper{
+  background-color: white;
+  border-radius: 28px !important;
+}
+
+mat-form-field {
+  --mdc-outlined-text-field-container-shape: 28px !important;
+}
+
+.GotoPage{
+  --mdc-outlined-text-field-container-shape: 10px !important;
+}
+.transparent-backdrop {
+  background-color: transparent;
+}
+.information-card > h5 {
+  display: inline;
+  font-family: YekanX;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 34px;
+  text-align: right;
+  color: #0164BC;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.information-card > .mat-icon {
+  display: inline;
+  color: #0164BC;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.order-btn {
+  border: 1px solid #0164BC;
+  border-radius: 50%;
+  background-color: white;
+  width: 40px;
+  height: 40px;
+  //display: inline;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.order-svg {
+  background: url('/assets/images/order.svg') no-repeat center center;
+  width: 20px;
+  height: 20px;
+}
+
+.order-svg-reverse {
+  background: url('/assets/images/order.svg') no-repeat center center;
+  rotate: 180deg;
+  width: 20px;
+  height: 20px;
+}
+
+
+
+
+::ng-deep .mat-mdc-text-field-wrapper{
+  background-color: white;
+  border-radius: 28px !important;
+}
+
+mat-form-field {
+  --mdc-outlined-text-field-container-shape: 28px !important;
+}
+
+.order-btn {
+  border: 1px solid #0164BC;
+  border-radius: 50%;
+  background-color: white;
+  width: 40px;
+  height: 40px;
+  //display: inline;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.order-svg {
+  background: url('/assets/images/order.svg') no-repeat center center;
+  width: 20px;
+  height: 20px;
+}
+
+.order-svg-reverse {
+  background: url('/assets/images/order.svg') no-repeat center center;
+  rotate: 180deg;
+  width: 20px;
+  height: 20px;
+}
+
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  outline: 0;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  appearance: none;
+  text-decoration: none;
+  text-align: center;
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  padding: 8px;
+  border-radius: 50%;
+  overflow: visible;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  width: 40px;
+  height: 40px;
+  background-color: rgb(213, 227, 255);
+}
+
+.back-btn:hover {
+  background-color: #f5f5f5;
+}
+.mat-mdc-form-field-flex {
+  display: inline-flex;
+  align-items: baseline;
+  box-sizing: border-box;
+  width: 100%;
+}
+a {
+  text-decoration: none;  /* Removes the underline */
+  color: inherit;         /* Inherits the text color from the parent element */
+}
+a:hover {
+  text-decoration: none;  /* Ensures underline doesn’t appear on hover */
+}
+.payam-title{
+  margin-top: 20px;
+  margin-right: 20px;
+
+}
+
+.mat-header-row, .mat-row {
+  border-radius: 13px;
+}
+::ng-deep .mat-mdc-paginator-range-label{
+  direction: ltr !important;
+}
+::ng-deep .mdc-notched-outline{
+  direction: rtl !important;
+}
+mat-paginator{
+
+}
+
+
+::ng-deep .mat-mdc-tab-group {
+  transition: none !important;
+}
+
+::ng-deep .mat-mdc-tab-body-content {
+  transform: none !important;
+  transition: none !important;
+}
+.Create-btn{
+  direction: ltr;
+  margin-top: 10px;
+}
+.center-text{
+  text-align: center !important;
+}
+
+.clickable-content:hover {
+  cursor: pointer;
+}
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full viewport height */
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(0, 0, 255, 0.2); /* Light blue border */
+  border-top-color: blue; /* Solid blue top border */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Make the form field smaller and square */
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  border-radius: 0px !important; /* Optional: make it more square by adjusting the border-radius */
+  background-color: #f0f0f0; /* Light gray background color */
+}
+
+/* Reduce padding and size for a smaller appearance */
+.mat-form-field-appearance-outline .mat-form-field-wrapper {
+  padding: 2px 8px;
+}
+
+.mat-select {
+  height: 32px; /* Adjust height as needed */
+}
+
+/* Set custom color for the dropdown */
+.mat-select-panel {
+  background-color: #e0e0e0; /* Dropdown background color */
+}
+
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+

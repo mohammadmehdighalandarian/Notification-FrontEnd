@@ -1,0 +1,22 @@
+<div>
+  <div style="background-color: #ffff">
+    <jhi-navbar (navbarLoadedStatus)="onNavbarLoaded($event)"></jhi-navbar>
+  </div>
+
+  <!-- Show loading spinner when the navbar is loading -->
+  <div *ngIf="isLoading" class="spinner-container">
+    <div class="spinner"></div>
+    <h1 class="loading-text">... در حال انتظار</h1>
+  </div>
+
+  <!-- Show content if navbar is loaded; otherwise show error component -->
+  <div *ngIf="!isLoading">
+    <div *ngIf="isNavbarLoaded; else errorComponent">
+      <router-outlet></router-outlet>
+    </div>
+
+    <ng-template #errorComponent>
+      <router-outlet name="Error"></router-outlet>
+    </ng-template>
+  </div>
+</div>

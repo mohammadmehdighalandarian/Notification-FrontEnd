@@ -1,0 +1,327 @@
+<div class="d-flex p-0 m-0" dir="rtl" style="background-color: #f2f2f2; min-height: calc(100vh - 80px);">
+  <!-- Sidebar -->
+  <div class="d-none d-md-block" style="width: 240px; background-color: white;">
+    <div class="d-flex" style="margin-inline-start: 20px; margin-top: 60px; cursor: pointer" (click)="goToPeshkhan()">
+      <div
+        style="background: url('/assets/images/dashboard.svg') no-repeat center center; width: 20px; height: 20px;"></div>
+      <span style="margin-inline-start: 7px">پیشخوان</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container-fluid px-3 px-md-5" style="margin-top: 40px;" dir="rtl">
+    <div class="row">
+      <!-- Back Button Section -->
+      <div class="col-12" style="margin-bottom: 36px;">
+        <section>
+          <button class="back-btn" (click)="navigateToExternalUrl()">
+            <img src="/assets/images/back.svg">
+          </button>
+        </section>
+      </div>
+    
+
+      <!-- Search and Order Button Section -->
+      <div class="col-12 d-flex mb-1 align-items-center justify-content-between dense-1">
+        <form class="flex-grow-1">
+          <mat-form-field class="w-100" appearance="outline">
+            <!-- <mat-icon matIconPrefix style="color: #0164BC;">search</mat-icon> -->
+            <!-- <img src="/assets/images/search-normal.svg"> -->
+            
+      <img matIconPrefix style="padding-right: 15px" src="/assets/images/search-normal.svg">
+            <input
+              type="search"
+              (keyup)="applyFilter($event)"
+              (keypress)="allowOnlyLetters($event)"
+              [formControl]="searchControl"
+              id="searchField"
+              matInput
+              placeholder="جستجو ..."
+              name="searchInput">
+              
+          </mat-form-field>
+        </form>
+        <button class="order-btn" style="margin-bottom: 24px;margin-right: 13px;" (click)="orderBtn_Clicked()">
+          <div [class]="!orderFlag ? 'order-svg':'order-svg-reverse'"></div>
+        </button>
+      </div>
+
+      <div style="margin-top: -12px; font-size: 12px; padding-right: 13px; color: darkred; min-height: 20px;">
+        <p *ngIf="!isValidSearch">
+          لطفا از کاراکترهای مجاز استفاده نمائید.
+        </p>
+      </div>
+
+
+      <div *ngIf="Loading" class="spinner-container">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Messages Section -->
+      <div *ngIf="!Loading && isServicesCalled " class="col-12 bg-white"
+           style="border-radius: 16px; margin-bottom: 40px;">
+
+        <div class="d-flex justify-content-center align-items-center" style="height: 400px;" *ngIf="isLoading">
+        </div>
+
+        <!-- Tabs with Messages -->
+        <div class="row pb-4" *ngIf="!isLoading">
+          <h2 class="payam-title">پيام ها</h2>
+          <mat-tab-group
+            animationDuration="0ms"
+            [(selectedIndex)]="selectedTabIndex"
+            (selectedTabChange)="onTabChange($event)"
+            [mat-stretch-tabs]="false"
+          >
+            <!-- New Messages Tab -->
+            <mat-tab class="tab" label="پيام هاي جديد({{newMessageCount}})">
+              <div class="d-flex justify-content-center align-items-center" style="height: 400px"
+                   *ngIf="newMessageCount < 1">
+                <div class="text-center">
+                  <img src="/assets/images/Search.svg" alt="No Results Found"
+                       style="max-width: 200px; max-height: 200px;">
+                  <p>پیام جدیدی برای شما یافت نشد</p>
+                </div>
+              </div>
+              <mat-card dir="rtl" style="margin-bottom: 20px;">
+                <mat-card-content>
+                  <div *ngFor="let message of filteredMessages">
+                    <mat-card
+                      class="message-card "
+                      [ngClass]="{ 'disabled-card': IsExpiered(message.messageExpireDate) }"
+                      style="border-right: 10px solid; margin-bottom: 16px;"
+                      [ngStyle]="{
+                      'border-right-color': getMessageBorderColor(message.messageSeveriry),
+                      'background-color': getMessageBackColor(message.messageExpireDate)
+                       }"
+                      (click)="onSelectMessage(message)"
+                      [attr.title]="getAdviceText(message.messageSeveriry)"
+                    >
+                      <mat-card-header class="d-flex justify-content-between align-items-center">
+                        <div>
+                              <span dir="ltr" class="message-date">
+                                {{ ConvertToShamsiDate(message.messageCreateDate) }}
+                              </span>
+                          <div
+                            *ngIf="IsExpiered(message.messageExpireDate)"
+                            style="color: #ed4141; font-size: x-small; cursor: default; margin-top: -3px;margin-right: 32px;">
+                            منقضی شده
+                          </div>
+                        </div>
+
+                        <mat-card-title
+                          [ngStyle]="{
+                                     'color': IsExpiered(message.messageExpireDate) ? '#777' : 'inherit',
+                                     'cursor': 'default'
+                                      }">
+                          {{ message.messageTitle }}
+<!--                          <span-->
+<!--                            *ngIf="IsExpiered(message.messageExpireDate)"-->
+<!--                            style="color: #ed4141; font-size: x-small;cursor: default">-->
+<!--                        منقضی شده-->
+<!--                        </span>-->
+                        </mat-card-title>
+                      </mat-card-header>
+                      <mat-card-content>
+                        <mat-card-subtitle [ngStyle]="{'color': IsExpiered(message.messageExpireDate) ? '#777' : 'inherit',
+                                                       'cursor': 'default'}">
+                          {{ message.persianOriginalSystemName }}
+                        </mat-card-subtitle>
+                      </mat-card-content>
+                      <mat-card-content class="d-flex justify-content-between align-items-center">
+                        <p [ngStyle]="{'color': IsExpiered(message.messageExpireDate) ? '#777' : 'inherit',
+                                                       'cursor': 'default'}">
+                          {{ shortTheMessageForShow(message.messageShortText) }}
+                          <a
+                            (click)="!IsExpiered(message.messageExpireDate) && onSelectMessage(message)"
+                            style="font-size: 12px;color: royalblue;cursor: pointer">(مشاهده بیشتر)
+                          </a>
+                        </p>
+                        <button
+                          mat-icon-button
+                          [matMenuTriggerFor]="menu"
+                          (click)="onMenuClick($event)"
+                          aria-label="More options"
+                          [hidden]="IsExpiered(message.messageExpireDate)"
+                        >
+                          <img src="/assets/images/more.svg">
+                        </button>
+                        <mat-menu #menu="matMenu">
+                          <button
+                            mat-menu-item
+                            *ngIf="!IsExpiered(message.messageExpireDate)"
+                            (click)="shareMessage(message)"
+                          >
+                            <img src="/assets/images/share.svg" width="20">
+                            اشتراك گذاري
+                          </button>
+                        </mat-menu>
+                      </mat-card-content>
+                    </mat-card>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+
+
+              <div class="d-flex justify-content-between align-items-center">
+
+                <mat-form-field class="GotoPage" appearance="outline" style="margin-top: 10px; width: 105px;">
+                  <mat-label>صفحه</mat-label>
+                  <mat-select [(value)]="pageIndexNewMessage" (selectionChange)="onPageSelectNewMessage($event)">
+                    <mat-option *ngFor="let page of pageNewMessageNumbers" [value]="page">{{ page + 1 }}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <!--                <mat-form-field class="GotoPage" appearance="outline" style="margin-top: 10px; width: 105px;">-->
+                <!--                  <mat-label>صفحه</mat-label>-->
+
+                <!--                  &lt;!&ndash; Input field to type page number and press Enter &ndash;&gt;-->
+                <!--                  <input matInput placeholder="Page" [(ngModel)]="pageIndexHitory" (keyup.enter)="goToPage()">-->
+
+                <!--                  &lt;!&ndash; mat-select to select page number from dropdown &ndash;&gt;-->
+                <!--                  <mat-select [(value)]="pageIndexHitory" (selectionChange)="onPageSelect($event)">-->
+                <!--                    <mat-option *ngFor="let page of pageHistoryNumbers" [value]="page">{{ page+1 }}</mat-option>-->
+                <!--                  </mat-select>-->
+                <!--                </mat-form-field>-->
+
+                <mat-paginator
+                  dir="rtl"
+                  [length]="newMessageCount"
+                  [pageSize]="pageSizeNewMessage"
+                  [pageSizeOptions]="[]"
+                  [hidePageSize]="true"
+                  [pageIndex]="pageIndexNewMessage"
+                  (page)="onPageChangeNewMessage($event)">
+                </mat-paginator>
+
+              </div>
+            </mat-tab>
+            <mat-tab class="tab" label="تاريخچه پيام ها({{historyMessageCount}})">
+              <div class="d-flex justify-content-center align-items-center" style="height: 400px"
+                   *ngIf="historyMessageCount < 1">
+                <div class="text-center">
+                  <img src="/assets/images/Search.svg" alt="No Results Found"
+                       style="max-width: 200px; max-height: 200px;">
+                  <p>پیامی برای شما یافت نشد.</p>
+                </div>
+              </div>
+              <mat-card dir="rtl">
+                <mat-card-content>
+                  <div *ngFor="let HistoryMessage of filteredHistoryMessages">
+                    <mat-card
+                      class="message-card"
+                      [ngClass]="{ 'disabled-card': IsExpiered(HistoryMessage.messageExpireDate) }"
+                      style="border-right: 10px solid; margin-bottom: 16.5px;"
+                      [ngStyle]="{
+                      'border-right-color': getMessageBorderColor(HistoryMessage.messageSeveriry),
+                      'background-color': getMessageBackColor(HistoryMessage.messageExpireDate)
+                       }"
+                      [attr.title]="getAdviceText(HistoryMessage.messageSeveriry)"
+                    >
+                      <mat-card-header class="d-flex justify-content-between align-items-center">
+                        <div>
+                              <span dir="ltr" class="message-date">
+                                {{ ConvertToShamsiDate(HistoryMessage.messageCreateDate) }}
+                              </span>
+                              <div
+                                *ngIf="IsExpiered(HistoryMessage.messageExpireDate)"
+                                style="color: #ed4141; font-size: x-small; cursor: default; margin-top: -3px;margin-right: 32px;">
+                                منقضی شده
+                              </div>
+                        </div>
+                        <mat-card-title
+                          [ngStyle]="{
+                          'color': IsExpiered(HistoryMessage.messageExpireDate) ? '#777' : 'inherit',
+                          'cursor': 'default'
+                            }">
+                          {{ HistoryMessage.messageTitle }}
+                        </mat-card-title>
+                        </mat-card-header>
+                        <mat-card-content>
+                        <mat-card-subtitle style="cursor: default"
+                                           [ngStyle]="{
+                                            'color': IsExpiered(HistoryMessage.messageExpireDate) ? '#777' : 'inherit'
+                                            }">
+                        {{ HistoryMessage.persianOriginalSystemName}}
+                        </mat-card-subtitle>
+                        </mat-card-content>
+                        <mat-card-content [ngStyle]="{
+                                     'color': IsExpiered(HistoryMessage.messageExpireDate) ? '#777' : 'inherit'
+                                      }" class="d-flex justify-content-between align-items-center">
+                        <p style="cursor: default">
+                          {{ shortTheMessageForShow(HistoryMessage.messageShortText) }}
+                          <a
+                            (click)=" onSelectMessage(HistoryMessage)"
+                            style="font-size: 12px;color: royalblue;cursor: pointer">(مشاهده بیشتر)</a>
+                        </p>
+                        <button
+                          mat-icon-button
+                          [matMenuTriggerFor]="menu"
+                          (click)="onMenuClick($event)"
+                          aria-label="More options"
+                          [disabled]="IsExpiered(HistoryMessage.messageExpireDate)"
+                          [hidden]="IsExpiered(HistoryMessage.messageExpireDate)"
+                        >
+                          <img src="/assets/images/more.svg">
+                        </button>
+                        <mat-menu #menu="matMenu">
+                          <button
+                            mat-menu-item
+                            *ngIf="!IsExpiered(HistoryMessage.messageExpireDate)"
+                            (click)="shareMessage(HistoryMessage)"
+                          >
+                            <img src="/assets/images/share.svg" width="20">
+                           اشتراك گذاري
+                          </button>
+                        </mat-menu>
+                      </mat-card-content>
+                    </mat-card>
+
+
+                  </div>
+                </mat-card-content>
+              </mat-card>
+
+              <div class="d-flex justify-content-between align-items-center">
+
+                <mat-form-field class="GotoPage" appearance="outline" style="margin-top: 10px; width: 105px;">
+                  <mat-label>صفحه</mat-label>
+                  <mat-select [(value)]="pageIndexHitory" (selectionChange)="onPageSelect($event)">
+                    <mat-option *ngFor="let page of pageHistoryNumbers" [value]="page">{{ page + 1 }}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <!--                <mat-form-field class="GotoPage" appearance="outline" style="margin-top: 10px; width: 105px;">-->
+                <!--                  <mat-label>صفحه</mat-label>-->
+
+                <!--                  &lt;!&ndash; Input field to type page number and press Enter &ndash;&gt;-->
+                <!--                  <input matInput placeholder="Page" [(ngModel)]="pageIndexHitory" (keyup.enter)="goToPage()">-->
+
+                <!--                  &lt;!&ndash; mat-select to select page number from dropdown &ndash;&gt;-->
+                <!--                  <mat-select [(value)]="pageIndexHitory" (selectionChange)="onPageSelect($event)">-->
+                <!--                    <mat-option *ngFor="let page of pageHistoryNumbers" [value]="page">{{ page+1 }}</mat-option>-->
+                <!--                  </mat-select>-->
+                <!--                </mat-form-field>-->
+                <mat-paginator
+                  [length]="historyMessageCount"
+                  [pageSize]="pageSizeHistory"
+                  [pageSizeOptions]="[]"
+                  [hidePageSize]="true"
+                  [pageIndex]="pageIndexHitory"
+                  (page)="onPageChangeHistoryMessage($event)">
+                </mat-paginator>
+              </div>
+            </mat-tab>
+          </mat-tab-group>
+        </div>
+      </div>
+      <div *ngIf="!isServicesCalled" class="not-found" style="text-align: center;margin-top: 150px">
+
+        <img src="/assets/images/Search.svg" alt="No Results Found"
+             style="max-width: 200px; max-height: 200px;">
+        <p>دریافت اطلاعات با خطا مواجه شد، دقایقی دیگر مجددا تلاش نمایید.</p>
+      </div>
+
+    </div>
+  </div>
+</div>

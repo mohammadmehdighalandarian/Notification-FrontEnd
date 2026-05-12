@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>حذف پیام</h2>
+<mat-dialog-content>
+  <p>آیا از حذف پیام اطمینان دارید؟</p>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">خیر</button>
+  <button mat-button [mat-dialog-close]="true" color="primary">بله</button>
+</mat-dialog-actions>
