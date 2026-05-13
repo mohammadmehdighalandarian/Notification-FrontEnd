@@ -2,7 +2,7 @@
   window.env = window.env || {};
 
   window.env.config = {
-    BaseUrl: "${BASE_URL}",
+    BaseUrl: "/api/Message",
 
     ApiUrl: {
       AllNewMessage: "${ALL_NEW_MESSAGE}",

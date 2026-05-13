@@ -2,7 +2,7 @@
   window.env = window.env || {};
 
   window.env.config = {
-    BaseUrl: "https://localhost:7262/api/Message",
+    BaseUrl: "/api/Message",
 
     ApiUrl: {
       AllNewMessage: "/NewMessages",

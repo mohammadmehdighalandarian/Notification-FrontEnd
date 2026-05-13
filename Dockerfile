@@ -27,9 +27,15 @@ WORKDIR /usr/share/nginx/html
 # Copy built Angular app from Stage 1
 COPY --from=build /app/dist/mini-web-notification/browser /usr/share/nginx/html
 
-# Copy custom NGINX config
-COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+# Store the nginx config as a template so docker-entrypoint.sh can substitute
+# environment variables (BACKEND_ORIGIN, CSP_CONNECT_SRC, SERVER_HEADER_DIRECTIVE)
+# before nginx reads it. The final conf lands at the standard include path.
+COPY ./nginx.conf /etc/nginx/templates/default.conf.template
 
+# Entrypoint script: detects headers-more module, runs envsubst on the nginx
+# template and on env.template.js, then execs nginx.
+COPY ./docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
 
 # Make sure NGINX can write to required folders
 RUN chmod 777 -R /usr/share/nginx/html/assets/env \
@@ -39,5 +45,5 @@ RUN chmod 777 -R /usr/share/nginx/html/assets/env \
 # Expose port 8080
 EXPOSE 8080
 
-# Replace env.template.js with actual env.js at container startup
-CMD ["/bin/sh", "-c", "envsubst < /usr/share/nginx/html/assets/env/env.template.js > /usr/share/nginx/html/assets/env/env.js && exec nginx -g 'daemon off;'"]
+ENTRYPOINT ["/docker-entrypoint.sh"]
+CMD ["nginx", "-g", "daemon off;"]
