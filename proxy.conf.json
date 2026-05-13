@@ -1,0 +1,11 @@
+{
+  "/auth-proxy": {
+    "target": "https://auth-api-ch-super-web.apps.lab.notary.ir",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/auth-proxy": ""
+    },
+    "logLevel": "debug"
+  }
+}
