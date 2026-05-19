@@ -12,14 +12,14 @@ COPY package*.json ./
 #RUN npm ci
 
 #Install Angular CLI globally
-RUN npm install -f --cache --verbose --registry=https://art.behsacorp.com/artifactory/api/npm/npmjs/
+RUN npm install -f --verbose --registry=https://art.behsacorp.com/artifactory/api/npm/npmjs/
 
 
 # Copy the rest of the app
 COPY . .
 
 # Build the Angular app for production
-RUN npm run build --configuration=production
+RUN npm run build -- --configuration=production
 
 # Stage 2: Serve the Angular app with NGINX
 FROM art.behsacorp.com:5000/docker/infra/tools/nginx/nginx-unprivileged:latest as runtime
@@ -35,10 +35,10 @@ COPY ./nginx.conf /etc/nginx/conf.d/default.conf
 
 
 # Make sure NGINX can write to required folders
-RUN chmod 777 -R /usr/share/nginx/html/assets/env \
-    && chmod 777 -R /var/cache/nginx \
-    && chmod 777 -R /var/run
-RUN chmod 777 -R /etc/nginx/    
+RUN chmod 755 -R /usr/share/nginx/html/assets/env \
+    && chmod 755 -R /var/cache/nginx \
+    && chmod 755 -R /var/run
+RUN chmod 755 -R /etc/nginx/
 USER 1001
 # Expose port 8080
 EXPOSE 8080
