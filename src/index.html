@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>پیام های من</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/png" href="assets/images/Logo1.svg">
+
+  <script src="assets/js/jquery-3.7.1.min.js"></script>
+
+  <!-- Your runtime env config -->
+  <script src="./assets/env/env.js"></script>
+
+  <!-- Dynamically load CommonHeader based on env.js -->
+  <script>
+    (function () {
+      function getHeaderBase() {
+        // Preferred: your env.js structure
+        if (window.env && window.env.config && window.env.config.Header && window.env.config.Header.headerUrl) {
+          return window.env.config.Header.headerUrl;
+        }
+        // Fallback
+        return "https://web.kateb.ir";
+      }
+
+      function loadCommonHeader() {
+        var base = getHeaderBase().replace(/\/+$/, ""); // remove trailing slash
+
+        // CSS
+        var css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = base + "/CommonHeader/nav.min.css";
+        document.head.appendChild(css);
+
+        // JS
+        var js = document.createElement("script");
+        js.src = base + "/CommonHeader/nav.obfuscated.js";
+        js.async = false;
+        js.defer = false;
+        document.body.appendChild(js);
+      }
+
+      // Ensure body exists before appending script
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadCommonHeader);
+      } else {
+        loadCommonHeader();
+      }
+    })();
+  </script>
+
+</head>
+
+<body class="mat-typography">
+  <app-root></app-root>
+</body>
+
+</html>

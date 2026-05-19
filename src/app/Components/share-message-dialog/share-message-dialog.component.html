@@ -1,0 +1,18 @@
+<div class="share-dialog-content">
+  <button class="closeDialog" (click)="closeDialog()">X</button>
+  <p class="share" >Share</p>
+  <hr class="devidline" />
+<div>
+  <p class="sharewithother">Share with others</p>
+</div>
+  <mat-grid-list cols="3" rowHeight="100px" gutterSize="10px">
+    <mat-grid-tile *ngFor="let app of shareOptions" (click)="shareVia(app.type)">
+      <div class="share-item" style="display: flex; flex-direction: column; align-items: center;">
+        <img style="width: 35px; height: 35px;cursor: pointer;" src="{{app.name}}">
+        <div class="share-label" style="margin-top: 8px; font-size: 14px; color: #333; font-weight: bold;cursor: pointer;">
+          {{ app.label }}
+        </div>
+      </div>
+    </mat-grid-tile>
+  </mat-grid-list>
+</div>

@@ -1,0 +1,51 @@
+  /* share-dialog.component.css */
+  .share-dialog-content {
+    text-align: center;
+    border-radius: 0px;
+    width: 370px;
+    background: #f5f5f9;
+    height: 330px;
+  }
+
+  mat-grid-list {
+    margin-top: -12px;
+  }
+
+
+
+  .share-icon {
+    font-size: 40px; /* Set the icon size */
+  }
+
+  .share-label {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+  }
+
+  .share{
+    margin-top: -22px;
+    margin-right: 267px;
+    font-weight: bold;
+    font-size: 22px;
+  }
+  .devidline{
+    margin: -9px 24px;
+    border: 1px solid black;
+  }
+  .sharewithother{
+    margin-top: 21px;
+    margin-right: 208px;
+  }
+  .closeDialog{
+    margin-left: 300px;
+    border-radius: 0px;
+    margin-top: 11px;
+    height: 23px;
+    width: 23px;
+    background-color: #f5f5f1;
+    cursor: pointer;
+    padding-bottom: 20px;
+    padding-left: 5px;
+  }
